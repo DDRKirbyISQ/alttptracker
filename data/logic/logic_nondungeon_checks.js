@@ -1125,10 +1125,13 @@
       Open: {
         scout: {},
         always: {
-          allOf: ["canBreach|Dark World - East", "mirror", "moonpearl", "flippers"],
+          anyOf: [
+            { allOf: ["canBreach|Dark World - East", "mirror", "moonpearl", "flippers"] },
+            { allOf: ["canBreach|Dark World - West", "mirror", "moonpearl", "boots"] },
+          ]
         },
         logical: {
-          allOf: ["canReach|Dark World - East"],
+          allOf: ["canBreach|Dark World - East", "mirror", "moonpearl", "flippers"],
         },
       },
       Inverted: {
@@ -1430,7 +1433,6 @@
       Open: {
         always: {
           allOf: ["canBreach|Dark World - Mire"],
-          anyOf: ["moonpearl", "canMirrorSuperBunny"],
         },
         logical: {
           allOf: ["canReach|Dark World - Mire", "moonpearl"],
@@ -1449,7 +1451,6 @@
       Open: {
         always: {
           allOf: ["canBreach|Dark World - Mire"],
-          anyOf: ["moonpearl", "canMirrorSuperBunny"],
         },
         logical: {
           allOf: ["canReach|Dark World - Mire", "moonpearl"],

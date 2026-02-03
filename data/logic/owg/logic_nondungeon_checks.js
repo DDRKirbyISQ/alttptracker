@@ -1279,6 +1279,7 @@
             {
               allOf: ["canBreach|Dark World - East", "mirror", "moonpearl", "flippers"],
             },
+            { allOf: ["canBreach|Dark World - West", "mirror", "moonpearl", "boots"] },
             "canBootsClip",
           ],
         },
@@ -1413,6 +1414,9 @@
           ],
           anyOf: [
             "hammer",
+            {
+              allOf: ["canBootsClip", { anyOf: ["flippers", "canFakeFlipper"], }, ],
+            },
             "canMirrorWrap",
             {
               allOf: ["canBreach|Dark World - West", "moonpearl", "mirror", "mitts"],
@@ -1424,7 +1428,12 @@
           anyOf: [
             "hammer",
             {
-              allOf: ["canReach|Dark World - West", "mitts", "moonpearl"],
+              allOf: ["canReach|Dark World - West", "mitts", "moonpearl", "mirror"],
+            },
+            {
+              allOf: ["canReach|Dark World - East", "mirror", "moonpearl", "boots",
+              { anyOf: ["hookshot", "sword"], },
+              { anyOf: ["flippers", "canFakeFlipper"], }],
             },
           ],
         },
@@ -1601,10 +1610,10 @@
       Open: {
         always: {
           allOf: ["canBreach|Dark World - Mire"],
-          anyOf: ["moonpearl", "canMirrorSuperBunny"],
         },
         logical: {
           allOf: ["canReach|Dark World - Mire"],
+          anyOf: ["moonpearl", {allOf: ["canMirrorSuperBunny", "mitts"]}],
         },
       },
       Inverted: {
@@ -1620,10 +1629,10 @@
       Open: {
         always: {
           allOf: ["canBreach|Dark World - Mire"],
-          anyOf: ["moonpearl", "canMirrorSuperBunny"],
         },
         logical: {
           allOf: ["canReach|Dark World - Mire"],
+          anyOf: ["moonpearl", {allOf: ["canMirrorSuperBunny", "mitts"]}],
         },
       },
       Inverted: {

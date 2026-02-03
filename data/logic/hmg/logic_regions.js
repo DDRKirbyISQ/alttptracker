@@ -464,6 +464,12 @@
             {
               allOf: ["flute", "mitts"],
             },
+            {
+              allOf: ["mitts", "canBootsClip", "moonpearl"],
+            },
+            {
+              allOf: ["canBreach|Dark World - West", "canMirrorWrap"],
+            },
           ],
         },
       },
@@ -737,7 +743,7 @@
       Open: {
         always: {
           allOf: ["canBreach|Dark World - West", "firerod"],
-          anyOf: ["canBunnyPocket"],
+          anyOf: ["moonpearl", "canBunnyPocket"],
         },
         logical: {
           allOf: [
@@ -770,7 +776,9 @@
     "Thieves Town": {
       Open: {
         always: {
-          allOf: ["canBreach|Dark World - West", "moonpearl"],
+          anyOf: [
+            { allOf: ["canBreach|Dark World - West", "moonpearl"] },
+          ]
         },
         logical: {
           allOf: ["canReach|Dark World - West"],
@@ -782,8 +790,22 @@
     "Ice Palace": {
       Open: {
         always: {
-          allOf: ["mitts"],
-          anyOf: ["flippers", "canFakeFlipper", "canWaterWalk"],
+          anyOf: [
+            {
+              allOf: [
+                "mitts",
+                {
+                  anyOf: ["flippers", "canFakeFlipper", "canWaterWalk"],
+                }
+              ],
+            },
+            { 
+              allOf: ["canMirrorWrap","canBreach|Dark World - South"],
+            },
+            { 
+              allOf: ["flippers","canBreach|Dark World - South"],
+            },
+          ],
         },
         logical: {
           allOf: ["mitts"],
