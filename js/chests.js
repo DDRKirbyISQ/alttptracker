@@ -1589,8 +1589,16 @@
       if (flags.gametype === "R") {
         res = true;
       } else if (!flags.wildkeys) {
-        // Can't guarantee that the sk is available
-        if (flags.glitches === "H" && dungeonId == 4) {
+        if (dungeonId === 11) {
+          // escape small key
+          const keyInfo = requirement.split("|");
+          if (keyInfo.length === 2) {
+            const count = keyInfo[1];
+            const keyname = "smallkey" + dungeonId;
+            res = items[keyname] >= count;
+          }
+        } else if (flags.glitches === "H" && dungeonId == 4) {
+          // Can't guarantee that the sk is available
           res = false;
         } else {
           res = true;

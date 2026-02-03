@@ -2771,14 +2771,14 @@
 
     //Default the dungeon prizes and enemizer defaults
     for (var k = 0; k < dungeons.length; k++) {
-      prizes[k] = 0;
+      prizes[k] = 3;
       if (flags.bossshuffle === "N") {
         enemizer[k] = k + 1;
       } else {
         enemizer[k] = 0;
       }
     }
-
+    
     //Set the starting number of treasures
     for (var k = 0; k < 13; k++) {
       const innerHTML = flags.doorshuffle === "C" ? items["chest" + k] - 1 + "+" : items["chest" + k];

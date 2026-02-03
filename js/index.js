@@ -335,7 +335,7 @@ function launch_tracker() {
 
   if (document.getElementById("remembersettings").checked == true) {
     var settings = "m-" + map + "|cc-" + chestcolor + "|s-" + sphere + "|a-" + autotracking + trackingport + "|ah-" + trackinghost + "|p-" + sprite + "|ms-" + mapStyle + "|sc-" + scale + "|ad-" + alwaysdisplay;
-    document.cookie = "settings=" + settings + "; expires=Sat, 8 Feb 2027 12:00:00 UTC";
+    document.cookie = "settings=" + settings + "; expires=Sat, 8 Feb 2037 12:00:00 UTC";
   } else {
     document.cookie = "settings=; expires=Thu, 01 Jan 1970 00:00:00 UTC";
   }

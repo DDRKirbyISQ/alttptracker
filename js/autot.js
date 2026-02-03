@@ -840,6 +840,10 @@ function autotrackDoTracking(data) {
             // Temporary fix for Tower of Hera small key being counted twice
             keyCount = Math.min(keyCount, 1);
           }
+          if (dungeon === "dp") {
+            // Temporary fix for Desert Palace small key being counted twice
+            keyCount = Math.min(keyCount, 1);
+          }
           newDungeonItemCount += keyCount;
         }
         newCheckedLocationCount -= newDungeonItemCount;
